@@ -1,0 +1,104 @@
+{
+  "itens": [
+    {
+      "id": 1,
+      "nome": "Garrafa",
+      "categoria": "Garrafa",
+      "local": "Bloco B, Sala 106",
+      "data": "25/09/2026",
+      "status": "pendente",
+      "descricao": "Garrafa transparente com inscrição H2O e tampa metálica prateada.",
+      "imagem": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 2,
+      "nome": "Chave",
+      "categoria": "Chave",
+      "local": "Bloco D, Sala 105",
+      "data": "14/10/2026",
+      "status": "pendente",
+      "descricao": "Molho com chaves prateadas encontrado próximo à sala.",
+      "imagem": "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 3,
+      "nome": "Pen Drive",
+      "categoria": "Eletrônico",
+      "local": "Bloco D, Sala 107",
+      "data": "25/09/2026",
+      "status": "aprovado",
+      "descricao": "Pen drive preto retrátil encontrado na sala.",
+      "imagem": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 4,
+      "nome": "Estojo rosa",
+      "categoria": "Material",
+      "local": "Bloco B, Sala 100",
+      "data": "25/09/2026",
+      "status": "aprovado",
+      "descricao": "Estojo de tecido rosa com estampa.",
+      "imagem": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 5,
+      "nome": "Mochila rosa",
+      "categoria": "Vestuário",
+      "local": "Pátio principal",
+      "data": "27/10/2026",
+      "status": "aprovado",
+      "descricao": "Mochila rosa encontrada no pátio principal.",
+      "imagem": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 6,
+      "nome": "Relógio",
+      "categoria": "Outros",
+      "local": "Biblioteca",
+      "data": "25/10/2026",
+      "status": "aprovado",
+      "descricao": "Relógio encontrado próximo às mesas de estudo.",
+      "imagem": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 7,
+      "nome": "Óculos de sol",
+      "categoria": "Outros",
+      "local": "Cantina",
+      "data": "29/10/2026",
+      "status": "aprovado",
+      "descricao": "Óculos escuros encontrados na cantina.",
+      "imagem": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 8,
+      "nome": "Headphone",
+      "categoria": "Eletrônico",
+      "local": "Laboratório 3",
+      "data": "02/11/2026",
+      "status": "aprovado",
+      "descricao": "Fone de ouvido encontrado no laboratório.",
+      "imagem": "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 9,
+      "nome": "Caderno",
+      "categoria": "Material",
+      "local": "Bloco C, Sala 202",
+      "data": "05/11/2026",
+      "status": "devolvido",
+      "descricao": "Caderno devolvido ao estudante na CAE.",
+      "imagem": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 10,
+      "nome": "Carteira",
+      "categoria": "Documentos",
+      "local": "Quadra Poliesportiva",
+      "data": "08/11/2026",
+      "status": "devolvido",
+      "descricao": "Carteira entregue ao proprietário após conferência de documento.",
+      "imagem": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1000&q=80"
+    }
+  ]
+}
