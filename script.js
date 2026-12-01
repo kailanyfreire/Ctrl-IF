@@ -15,6 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const SENHA_CAE = "cae2026";
   const CHAVE_SESSAO_CAE = "ctrl_if_cae_autenticado";
+  const IMAGEM_PADRAO_SEM_FOTO =
+    "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=80";
 
   // Status possíveis: "pendente" (aguardando CAE), "aprovado" (no mural), "devolvido" (entregue ao dono)
   let itensSessao = [];
@@ -1174,14 +1176,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const imagemFallback =
-      itensSessao[0]?.imagem ||
-      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=80";
-
     const imagemItem =
       !FOTO_PREVIA.hidden && FOTO_PREVIA.src
         ? FOTO_PREVIA.src
-        : imagemFallback;
+        : IMAGEM_PADRAO_SEM_FOTO;
 
     const novoItem = {
       id: proximoIdItem++,
