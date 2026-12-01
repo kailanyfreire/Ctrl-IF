@@ -90,6 +90,10 @@ a {
   display: none !important;
 }
 
+.icone-oculto {
+  display: none;
+}
+
 /* 3. Cabeçalho superior */
 
 .topbar {
@@ -1064,6 +1068,7 @@ body.is-subpage .back-corner-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 15px;
 
   margin-bottom: 24px;
@@ -1080,6 +1085,39 @@ body.is-subpage .back-corner-btn {
   color: var(--color-muted);
   font-size: 14px;
   font-weight: 500;
+}
+
+.items-filter-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mural-category-select {
+  height: 36px;
+  padding: 0 34px 0 14px;
+
+  border: 1.2px solid #4a5250;
+  border-radius: 999px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233d3d3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px 15px;
+
+  color: var(--color-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mural-category-select:focus {
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 0 3px rgba(6, 71, 61, 0.1);
 }
 
 .clear-filter-btn {
@@ -2062,8 +2100,4 @@ select:focus-visible,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.icone-oculto {
-  display: none;
 }
