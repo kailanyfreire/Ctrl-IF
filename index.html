@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ctrl IF - Achados e Perdidos</title>
+
+  <link rel="icon" type="image/svg+xml" href="images/LUPA.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/LUPA.png" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Fundo escuro exibido quando o menu está aberto -->
+  <div class="backdrop" id="fundoEscuro" hidden></div>
+
+  <!-- Menu lateral expandido -->
+  <aside
+    class="sidebar-drawer"
+    id="gavetaMenu"
+    aria-label="Menu principal"
+    aria-hidden="true"
+  >
+    <div class="drawer-top">
+      <div class="drawer-header">
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="botaoFecharMenu"
+          aria-label="Fechar menu"
+          aria-controls="gavetaMenu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a
+          href="https://slt.ifsp.edu.br/"
+          class="brand-card if-logo"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Site oficial do IFSP Campus Salto"
+        >
+          <div class="if-grid" aria-hidden="true">
+            <span class="dot"></span><span></span><span></span>
+            <span></span><span></span><span class="empty"></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span class="empty"></span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Opções principais do aluno -->
+      <nav class="drawer-nav" aria-label="Navegação principal">
+
+        <a href="#inicio" class="drawer-item" data-rota="inicio">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+            <path d="M10 20v-5h4v5"></path>
+          </svg>
+          <span>Início</span>
+        </a>
+
+        <a href="#publicar" class="drawer-item" data-rota="publicar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span>Publicar um achado</span>
+        </a>
+
+        <a href="#recentes" class="drawer-item" data-rota="recentes">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <span>Itens recentes</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- Opções secundárias agrupadas na base (Painel da CAE + Sobre) -->
+    <div class="drawer-bottom-group">
+      <a href="#painel" class="drawer-item" data-rota="painel">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l7 3v5c0 4.8-3 8.5-7 10-4-1.5-7-5.2-7-10V6l7-3z"></path>
+          <path d="M9.5 12l1.8 1.8 3.4-3.6"></path>
+        </svg>
+        <span>Painel de acesso</span>
+      </a>
+
+      <a href="#sobre" class="drawer-item" data-rota="sobre">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.8-2.4 2.3-2.4 3.8"></path>
+          <circle cx="12" cy="17" r="0.6" fill="currentColor"></circle>
+        </svg>
+        <span>Sobre o Ctrl IF</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- Cabeçalho do site -->
+  <header class="topbar" id="cabecalho">
+
+    <div class="topbar-left">
+
+      <div class="menu-toggle-area">
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="botaoAbrirMenu"
+          aria-label="Abrir menu"
+          aria-controls="gavetaMenu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Logotipos -->
+      <div class="brand-cards" id="marcaTopo">
+
+        <a href="#inicio" class="brand-card ctrl" data-rota="inicio">
+          Ctrl
+        </a>
+
+        <a
+          href="https://slt.ifsp.edu.br/"
+          class="brand-card if-logo"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Site oficial do IFSP Campus Salto"
+        >
+          <div class="if-grid" aria-hidden="true">
+            <span class="dot"></span><span></span><span></span>
+            <span></span><span></span><span class="empty"></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span class="empty"></span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="admin-status-pill" id="seloAdminAtivo" hidden>
+        CAE Conectada
+      </span>
+      <span class="topbar-right" id="campusTopo">
+        IFSP
+      </span>
+    </div>
+
+  </header>
+
+  <!-- Estrutura principal -->
+  <div class="app-container" id="conteinerApp">
+
+    <!-- Barra lateral recolhida (desktop/tablet) -->
+    <nav
+      class="sidebar-collapsed"
+      id="barraLateralRecolhida"
+      aria-label="Atalhos rápidos"
+    >
+
+      <div class="nav-group">
+
+        <a
+          href="#inicio"
+          class="nav-icon-btn"
+          data-rota="inicio"
+          aria-label="Início"
+          title="Início"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+            <path d="M10 20v-5h4v5"></path>
+          </svg>
+        </a>
+
+        <a
+          href="#publicar"
+          class="nav-icon-btn"
+          data-rota="publicar"
+          aria-label="Publicar um achado"
+          title="Publicar um achado"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </a>
+
+        <a
+          href="#recentes"
+          class="nav-icon-btn"
+          data-rota="recentes"
+          aria-label="Itens recentes"
+          title="Itens recentes"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+        </a>
+
+      </div>
+
+      <div class="nav-group nav-bottom-group">
+        <a
+          href="#painel"
+          class="nav-icon-btn"
+          data-rota="painel"
+          aria-label="Painel de acesso da CAE"
+          title="Painel de acesso (CAE)"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 4.8-3 8.5-7 10-4-1.5-7-5.2-7-10V6l7-3z"></path>
+            <path d="M9.5 12l1.8 1.8 3.4-3.6"></path>
+          </svg>
+        </a>
+
+        <a
+          href="#sobre"
+          class="nav-icon-btn"
+          data-rota="sobre"
+          aria-label="Sobre o Ctrl IF"
+          title="Sobre o Ctrl IF"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.8-2.4 2.3-2.4 3.8"></path>
+            <circle cx="12" cy="17" r="0.6" fill="currentColor"></circle>
+          </svg>
+        </a>
+      </div>
+
+    </nav>
+
+    <!-- Área branca de conteúdo -->
+    <main class="main-content" id="conteudoPrincipal">
+
+      <!-- Marca d'água de fundo com o logotipo IF -->
+      <div class="marca-dagua-if" aria-hidden="true">
+        <img src="images/IF LOGO2.png" alt="" />
+      </div>
+
+      <!-- ========================================
+           TELA 1: INÍCIO
+      ========================================= -->
+      <section
+        class="page-view is-active"
+        data-tela="inicio"
+        aria-labelledby="tituloBusca"
+      >
+
+        <div class="home-layout">
+
+          <div class="search-section">
+
+            <h1 id="tituloBusca">
+              Busque aqui
+            </h1>
+
+            <form class="search-box" id="formularioBusca" role="search">
+
+              <input
+                type="search"
+                id="campoBusca"
+                placeholder="O que você perdeu?"
+                aria-label="O que você perdeu?"
+              />
+
+              <button
+                type="submit"
+                class="search-btn"
+                aria-label="Buscar"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+              </button>
+
+            </form>
+          </div>
+
+          <!-- Carrossel de itens recentes -->
+          <div class="recent-carousel-section">
+
+            <h2 class="recent-title">
+              Recentes
+            </h2>
+
+            <div
+              class="carousel-card"
+              aria-roledescription="carrossel"
+              aria-label="Itens encontrados recentemente"
+            >
+
+              <button
+                type="button"
+                class="carousel-image-button"
+                id="botaoItemCarrossel"
+                aria-label="Ver detalhes do item"
+              >
+                <img
+                  id="imagemCarrossel"
+                  src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=80"
+                  alt="Mochila rosa encontrada"
+                />
+              </button>
+
+              <button
+                type="button"
+                class="carousel-arrow prev"
+                id="botaoSlideAnterior"
+                aria-label="Item anterior"
+                hidden
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="carousel-arrow next"
+                id="botaoProximoSlide"
+                aria-label="Próximo item"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+
+            </div>
+
+            <div
+              class="carousel-dots"
+              id="pontosCarrossel"
+              role="tablist"
+              aria-label="Selecionar item recente"
+            ></div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================
+           TELA 2: PUBLICAR UM ACHADO
+      ========================================= -->
+      <section
+        class="page-view"
+        data-tela="publicar"
+        aria-labelledby="tituloPublicar"
+        hidden
+      >
+
+        <div class="publish-layout">
+
+          <!-- Coluna de fotografia e mensagem de validação -->
+          <div class="photo-column">
+            <label
+              class="photo-dropzone"
+              id="areaFoto"
+              for="campoFoto"
+            >
+
+              <input
+                type="file"
+                id="campoFoto"
+                accept="image/*"
+                hidden
+              />
+
+              <img
+                id="fotoPrevia"
+                alt="Pré-visualização do item"
+                hidden
+              />
+
+              <div
+                class="dropzone-placeholder"
+                id="espacoFoto"
+              >
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 20"></polyline>
+                </svg>
+
+                <span>
+                  Adicionar uma foto do item
+                </span>
+              </div>
+
+              <span
+                class="info-badge"
+                title="Envie uma foto nítida do objeto encontrado"
+              >
+                i
+              </span>
+
+            </label>
+
+            <p
+              class="upload-error"
+              id="erroFoto"
+              role="alert"
+              hidden
+            ></p>
+          </div>
+
+          <!-- Formulário com informações do objeto -->
+          <div class="publish-form-card">
+
+            <h1 id="tituloPublicar" class="publish-title">
+              Detalhes do item
+            </h1>
+
+            <form id="formularioPublicacao" class="publish-form">
+
+              <div class="form-group">
+
+                <label for="nomeItem">
+                  O que você encontrou?
+                </label>
+
+                <input
+                  type="text"
+                  id="nomeItem"
+                  required
+                  placeholder="ex: garrafa, mouse...?"
+                />
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="localItem">
+                  Onde foi encontrado?
+                </label>
+
+                <input
+                  type="text"
+                  id="localItem"
+                  required
+                  placeholder="ex: sala D105...?"
+                />
+
+              </div>
+
+              <div class="form-group">
+
+                <label
+                  for="detalhesItem"
+                  class="label-with-info"
+                >
+                  <span>Detalhes do item</span>
+
+                  <span
+                    class="info-badge small"
+                    title="Informe cor, marca ou características que ajudem a identificar"
+                  >
+                    i
+                  </span>
+                </label>
+
+                <textarea
+                  id="detalhesItem"
+                  rows="4"
+                ></textarea>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="categoriaItem">
+                  Categoria do item
+                </label>
+
+                <div class="select-wrapper">
+
+                  <select id="categoriaItem" required>
+
+                    <option value="" disabled selected>
+                      Selecione
+                    </option>
+
+                    <option value="Garrafa">Garrafa</option>
+                    <option value="Chave">Chave</option>
+                    <option value="Eletrônico">Eletrônico</option>
+                    <option value="Material">Material</option>
+                    <option value="Vestuário">Vestuário</option>
+                    <option value="Documentos">Documentos</option>
+                    <option value="Outros">Outros</option>
+
+                  </select>
+
+                </div>
+              </div>
+
+              <div class="form-actions">
+
+                <button
+                  type="button"
+                  class="btn-outline"
+                  id="botaoCancelarPublicacao"
+                >
+                  Cancelar
+                </button>
+
+                <button
+                  type="submit"
+                  class="btn-primary"
+                >
+                  Enviar
+                </button>
+
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================
+           TELA 3: ITENS RECENTES (MURAL PÚBLICO)
+      ========================================= -->
+      <section
+        class="page-view"
+        data-tela="recentes"
+        aria-labelledby="tituloGradeItens"
+        hidden
+      >
+
+        <div class="items-page-container">
+
+          <div class="items-header">
+
+            <h1 id="tituloGradeItens">
+              Itens
+              <span class="items-count" id="contadorItens">
+                (10)
+              </span>
+            </h1>
+
+            <button
+              type="button"
+              class="clear-filter-btn"
+              id="botaoLimparFiltro"
+              hidden
+            >
+              Limpar filtro
+            </button>
+
+          </div>
+
+          <div
+            class="items-grid"
+            id="gradeItens"
+          ></div>
+
+        </div>
+
+      </section>
+
+      <!-- ========================================
+           TELA 4: DETALHES DO ITEM
+      ========================================= -->
+      <section
+        class="page-view"
+        data-tela="detalhe"
+        aria-labelledby="tituloDetalhe"
+        hidden
+      >
+
+        <div class="detail-container">
+
+          <h1
+            id="tituloDetalhe"
+            class="detail-page-title"
+          >
+            Item
+          </h1>
+
+          <div class="detail-image-box">
+
+            <img
+              id="imagemDetalhe"
+              src=""
+              alt=""
+            />
+
+          </div>
+
+          <div class="detail-meta">
+
+            <h2 id="nomeDetalhe">
+              Garrafa
+            </h2>
+
+            <p class="meta-line">
+
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+
+              <span id="localDetalhe">
+                Bloco B, Sala 106
+              </span>
+
+            </p>
+
+            <p class="meta-line">
+
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+
+              <span id="dataDetalhe">
+                25/09/2026
+              </span>
+
+            </p>
+
+            <p
+              class="detail-description"
+              id="descricaoDetalhe"
+              hidden
+            ></p>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================
+           TELA 5: SOBRE O CTRL IF
+      ========================================= -->
+      <section
+        class="page-view"
+        data-tela="sobre"
+        aria-labelledby="tituloSobre"
+        hidden
+      >
+
+        <div class="about-surface">
+
+          <div class="about-top">
+
+            <div class="about-intro">
+
+              <h1 id="tituloSobre">
+                Sobre o CTRL IF
+              </h1>
+
+              <p class="about-subtitle">
+                Conectando pessoas a objetos perdidos, com mais praticidade e organização.
+              </p>
+
+              <h2 class="about-question">
+                O que é o CTRL IF?
+              </h2>
+
+            </div>
+
+            <!-- Ilustração original do Figma -->
+            <div class="about-illustration">
+              <img
+                src="images/alunosSOBRE.png"
+                alt="Ilustração de estudantes com tablet representando o CTRL IF"
+              />
+            </div>
+          </div>
+
+          <div class="about-cards-row">
+
+            <div class="about-main-card">
+
+              <!-- Objetivo do projeto -->
+              <div class="about-block">
+
+                <div class="about-block-header">
+
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                  </svg>
+
+                  <h3>Nosso objetivo</h3>
+
+                </div>
+
+                <p>
+                  Facilitar a localização e a devolução de objetos perdidos, centralizando as informações e ajudando a CAE a organizar os itens encontrados.
+                </p>
+
+              </div>
+
+              <!-- Funcionamento do sistema -->
+              <div class="about-block">
+
+                <div class="about-block-header">
+
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                    <polyline points="8 9 9.5 10.5 12 8"></polyline>
+                    <line x1="14" y1="9.5" x2="17" y2="9.5"></line>
+                    <polyline points="8 14 9.5 15.5 12 13"></polyline>
+                    <line x1="14" y1="14.5" x2="17" y2="14.5"></line>
+                  </svg>
+
+                  <h3>Como funciona?</h3>
+
+                </div>
+
+                <ol class="about-steps">
+                  <li>A <strong>CAE</strong> recebe fisicamente o objeto;</li>
+                  <li>As informações são registradas e verificadas;</li>
+                  <li>O objeto aprovado aparece no mural digital;</li>
+                  <li>O estudante consulta o mural e vai à <strong>CAE</strong> para solicitar a devolução.</li>
+                </ol>
+
+              </div>
+
+              <!-- Privacidade -->
+              <div class="about-block">
+
+                <div class="about-block-header">
+
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+
+                  <h3>Compromisso com a privacidade</h3>
+
+                </div>
+
+                <p>
+                  A consulta ao mural não exige cadastro de estudantes. As informações publicadas devem ser limitadas ao necessário para identificar os objetos, evitando a exposição de dados pessoais.
+                </p>
+
+              </div>
+
+            </div>
+
+            <!-- Aviso importante -->
+            <aside
+              class="about-important-card"
+              aria-labelledby="tituloImportante"
+            >
+
+              <div class="important-header">
+
+                <span class="info-badge filled">
+                  i
+                </span>
+
+                <h3 id="tituloImportante">
+                  IMPORTANTE
+                </h3>
+
+              </div>
+
+              <p>
+                O <strong>CTRL IF</strong> é um canal informativo. Todo objeto encontrado deve ser entregue fisicamente à CAE. A publicação no site não substitui a entrega, a guarda nem a confirmação de propriedade pela equipe responsável.
+              </p>
+
+            </aside>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================
+           TELA 6: PAINEL DE ACESSO (CAE)
+      ========================================= -->
+      <section
+        class="page-view"
+        data-tela="painel"
+        aria-labelledby="tituloPainelCae"
+        hidden
+      >
+
+        <div class="admin-panel-container">
+
+          <div class="admin-top-bar">
+            <div>
+              <h1 id="tituloPainelCae" class="admin-main-title">Painel da CAE</h1>
+              <p class="admin-subtitle">Valide solicitações enviadas e acompanhe os itens disponíveis no mural.</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="botaoSairCae">
+              Sair do painel
+            </button>
+          </div>
+
+          <!-- Bloco 1: Solicitações aguardando aprovação -->
+          <div class="admin-section">
+            <div class="admin-section-header">
+              <h2>
+                Solicitações de itens
+                <span class="items-count" id="contadorSolicitacoes">(0)</span>
+              </h2>
+            </div>
+
+            <div class="items-grid" id="gradeSolicitacoes"></div>
+          </div>
+
+          <!-- Bloco 2: Itens achados (já aprovados no mural) -->
+          <div class="admin-section">
+            <div class="admin-section-header">
+              <h2>
+                Itens achados
+                <span class="items-count" id="contadorAchadosCae">(0)</span>
+              </h2>
+
+              <button
+                type="button"
+                class="btn-primary report-trigger-btn"
+                id="botaoAbrirRelatorio"
+              >
+                Gerar relatório
+              </button>
+            </div>
+
+            <div class="items-grid" id="gradeAchadosCae"></div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ========================================
+           TELA 7: RELATÓRIO DE ACHADOS E PERDIDOS
+      ========================================= -->
+      <section
+        class="page-view"
+        data-tela="relatorio"
+        aria-labelledby="tituloRelatorio"
+        hidden
+      >
+
+        <div class="report-container">
+
+          <div class="report-header">
+            <div>
+              <span class="report-institution">IFSP — Câmpus Salto • Coordenação de Apoio ao Ensino (CAE)</span>
+              <h1 id="tituloRelatorio">Relatório de Achados e Perdidos</h1>
+              <p class="report-date" id="dataEmissaoRelatorio">Emitido em 01/12/2026</p>
+            </div>
+
+            <div class="report-actions no-print">
+              <button type="button" class="btn-outline" id="botaoExportarCsv">
+                Baixar CSV (Excel)
+              </button>
+              <button type="button" class="btn-primary" id="botaoImprimirRelatorio">
+                Imprimir / Salvar PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Cards de resumo estatístico -->
+          <div class="report-kpis">
+            <div class="kpi-card">
+              <span class="kpi-label">Total registrado</span>
+              <strong class="kpi-value" id="kpiTotal">0</strong>
+            </div>
+            <div class="kpi-card kpi-pending">
+              <span class="kpi-label">Aguardando aprovação</span>
+              <strong class="kpi-value" id="kpiPendentes">0</strong>
+            </div>
+            <div class="kpi-card kpi-approved">
+              <span class="kpi-label">No mural (disponíveis)</span>
+              <strong class="kpi-value" id="kpiAprovados">0</strong>
+            </div>
+            <div class="kpi-card kpi-returned">
+              <span class="kpi-label">Devolvidos aos alunos</span>
+              <strong class="kpi-value" id="kpiDevolvidos">0</strong>
+            </div>
+          </div>
+
+          <!-- Filtros do relatório -->
+          <div class="report-filters no-print">
+            <div class="filter-group">
+              <label for="filtroStatusRelatorio">Filtrar por status:</label>
+              <select id="filtroStatusRelatorio">
+                <option value="todos">Todos os itens</option>
+                <option value="pendente">Aguardando aprovação</option>
+                <option value="aprovado">Disponíveis no mural</option>
+                <option value="devolvido">Devolvidos</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filtroCategoriaRelatorio">Categoria:</label>
+              <select id="filtroCategoriaRelatorio">
+                <option value="todas">Todas as categorias</option>
+                <option value="Garrafa">Garrafa</option>
+                <option value="Chave">Chave</option>
+                <option value="Eletrônico">Eletrônico</option>
+                <option value="Material">Material</option>
+                <option value="Vestuário">Vestuário</option>
+                <option value="Documentos">Documentos</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tabela completa -->
+          <div class="report-table-wrapper">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Item</th>
+                  <th>Categoria</th>
+                  <th>Local encontrado</th>
+                  <th>Data</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="corpoTabelaRelatorio"></tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Botão fixo de voltar para subpáginas -->
+      <button
+        type="button"
+        class="back-corner-btn no-print"
+        data-voltar
+        aria-label="Voltar"
+        hidden
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+    </main>
+  </div>
+
+  <!-- Barra de navegação inferior (exibida apenas no mobile) -->
+  <nav
+    class="mobile-bottom-nav no-print"
+    id="barraInferiorMobile"
+    aria-label="Navegação mobile"
+  >
+    <a href="#inicio" class="mobile-nav-item is-active" data-rota="inicio">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h14V9.5"></path>
+        <path d="M10 20v-5h4v5"></path>
+      </svg>
+      <span>Início</span>
+    </a>
+
+    <a href="#publicar" class="mobile-nav-item" data-rota="publicar">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <line x1="12" y1="8" x2="12" y2="16"></line>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <span>Publicar</span>
+    </a>
+
+    <a href="#recentes" class="mobile-nav-item" data-rota="recentes">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <polyline points="12 7 12 12 15 14"></polyline>
+      </svg>
+      <span>Recentes</span>
+    </a>
+
+    <a href="#painel" class="mobile-nav-item" data-rota="painel">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l7 3v5c0 4.8-3 8.5-7 10-4-1.5-7-5.2-7-10V6l7-3z"></path>
+        <path d="M9.5 12l1.8 1.8 3.4-3.6"></path>
+      </svg>
+      <span>CAE</span>
+    </a>
+
+    <a href="#sobre" class="mobile-nav-item" data-rota="sobre">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.8-2.4 2.3-2.4 3.8"></path>
+        <circle cx="12" cy="17" r="0.6" fill="currentColor"></circle>
+      </svg>
+      <span>Sobre</span>
+    </a>
+  </nav>
+
+  <!-- ========================================
+       MODAL 1: CONFIRMAÇÃO DE ENVIO DO ALUNO
+  ========================================= -->
+  <div
+    class="modal-overlay"
+    id="modalConfirmacao"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloModal"
+    hidden
+  >
+
+    <div class="modal-card">
+
+      <h2 id="tituloModal">
+        Item enviado. Obrigado por ajudar um aluno!
+      </h2>
+
+      <p>
+        Sua publicação será analisada pela CAE antes de aparecer no mural. Lembre-se de entregar o item encontrado presencialmente na CAE.
+      </p>
+
+      <div class="modal-bottom">
+
+        <div class="modal-illustration" aria-hidden="true">
+
+          <svg width="88" height="88" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="38" cy="44" r="14" stroke="#063B32" stroke-width="4.5"/>
+            <path d="M16 86C16 71.5 25.8 63 38 63C50.2 63 60 71.5 60 86" stroke="#063B32" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M68 34C63 29 56 21 56 15C56 10.5 59.5 7 63.8 7C66.3 7 68.5 8.2 69.8 10.1C71.1 8.2 73.3 7 75.8 7C80.1 7 83.6 10.5 83.6 15C83.6 21 76.6 29 69.8 35.2L68 34Z" stroke="#B91C1C" stroke-width="2.6" stroke-linejoin="round"/>
+          </svg>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-primary modal-ok-btn"
+          id="botaoOkModal"
+        >
+          Ok :)
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       MODAL 2: LOGIN DA CAE (SENHA DE ACESSO)
+  ========================================= -->
+  <div
+    class="modal-overlay"
+    id="modalLoginCae"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloLoginCae"
+    hidden
+  >
+    <div class="modal-card modal-compact">
+      <h2 id="tituloLoginCae">Acesso restrito à CAE</h2>
+      <p>
+        Área exclusiva da Coordenação de Apoio ao Ensino para gerenciar achados e perdidos. Alunos não precisam de senha para consultar o mural.
+      </p>
+
+      <form id="formularioLoginCae" class="modal-form">
+        <div class="form-group">
+          <label for="campoSenhaCae">Senha de acesso</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="campoSenhaCae"
+              placeholder="Digite a senha da CAE"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password-btn"
+              id="botaoAlternarSenha"
+              aria-label="Mostrar senha"
+              aria-pressed="false"
+              title="Mostrar senha"
+            >
+             <!-- Olho cortado (exibido quando a senha está oculta) -->
+              <svg id="iconeOlhoOculto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+              <!-- Olho aberto (exibido quando a senha está sendo vista) -->
+              <svg id="iconeOlhoAberto" class="icone-oculto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="upload-error" id="erroLoginCae" role="alert" hidden>
+          Senha incorreta. Tente novamente (dica para teste: cae2026).
+        </p>
+
+        <div class="form-actions">
+          <button type="button" class="btn-outline" id="botaoCancelarLoginCae">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-primary">
+            Entrar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================
+       MODAL 3: EDITAR / GERENCIAR ITEM (CAE)
+  ========================================= -->
+  <div
+    class="modal-overlay"
+    id="modalGerenciarItem"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloGerenciarItem"
+    hidden
+  >
+    <div class="modal-card">
+      <h2 id="tituloGerenciarItem">Editar informações do item</h2>
+
+      <form id="formularioEditarItem" class="modal-form">
+        <input type="hidden" id="editarItemId" />
+
+        <div class="form-group">
+          <label for="editarNomeItem">Nome do item</label>
+          <input type="text" id="editarNomeItem" required />
+        </div>
+
+        <div class="form-group">
+          <label for="editarLocalItem">Local encontrado</label>
+          <input type="text" id="editarLocalItem" required />
+        </div>
+
+        <div class="form-group">
+          <label for="editarCategoriaItem">Categoria</label>
+          <div class="select-wrapper full">
+            <select id="editarCategoriaItem" required>
+              <option value="Garrafa">Garrafa</option>
+              <option value="Chave">Chave</option>
+              <option value="Eletrônico">Eletrônico</option>
+              <option value="Material">Material</option>
+              <option value="Vestuário">Vestuário</option>
+              <option value="Documentos">Documentos</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editarDetalhesItem">Detalhes / Observações da CAE</label>
+          <textarea id="editarDetalhesItem" rows="3"></textarea>
+        </div>
+
+        <div class="modal-manage-footer">
+          <div class="modal-danger-actions">
+            <button type="button" class="btn-danger-outline" id="botaoExcluirItem">
+              Excluir
+            </button>
+            <button type="button" class="btn-success-outline" id="botaoMarcarDevolvido" hidden>
+              Marcar como devolvido
+            </button>
+          </div>
+
+          <div class="form-actions inline">
+            <button type="button" class="btn-outline" id="botaoCancelarEdicao">
+              Fechar
+            </button>
+            <button type="submit" class="btn-primary">
+              Salvar alterações
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
