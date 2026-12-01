@@ -3,121 +3,27 @@
    Sistema de Achados e Perdidos do IFSP
 ======================================== */
 
+import {
+  carregarBancoJson,
+  salvarBancoJson
+} from "./db-json.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   /* ========================================
-     1. CONFIGURAÇÃO E DADOS INICIAIS
+     1. CONFIGURAÇÃO E ESTADO DOS DADOS
   ======================================== */
 
   const SENHA_CAE = "cae2026";
   const CHAVE_SESSAO_CAE = "ctrl_if_cae_autenticado";
 
   // Status possíveis: "pendente" (aguardando CAE), "aprovado" (no mural), "devolvido" (entregue ao dono)
-  const ITENS_INICIAIS = [
-    {
-      id: 1,
-      nome: "Garrafa",
-      categoria: "Garrafa",
-      local: "Bloco B, Sala 106",
-      data: "25/09/2026",
-      status: "pendente",
-      descricao: "Garrafa transparente com inscrição H2O e tampa metálica prateada.",
-      imagem: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 2,
-      nome: "Chave",
-      categoria: "Chave",
-      local: "Bloco D, Sala 105",
-      data: "14/10/2026",
-      status: "pendente",
-      descricao: "Molho com chaves prateadas encontrado próximo à sala.",
-      imagem: "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 3,
-      nome: "Pen Drive",
-      categoria: "Eletrônico",
-      local: "Bloco D, Sala 107",
-      data: "25/09/2026",
-      status: "aprovado",
-      descricao: "Pen drive preto retrátil encontrado na sala.",
-      imagem: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 4,
-      nome: "Estojo rosa",
-      categoria: "Material",
-      local: "Bloco B, Sala 100",
-      data: "25/09/2026",
-      status: "aprovado",
-      descricao: "Estojo de tecido rosa com estampa.",
-      imagem: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 5,
-      nome: "Mochila rosa",
-      categoria: "Vestuário",
-      local: "Pátio principal",
-      data: "27/10/2026",
-      status: "aprovado",
-      descricao: "Mochila rosa encontrada no pátio principal.",
-      imagem: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 6,
-      nome: "Relógio",
-      categoria: "Outros",
-      local: "Biblioteca",
-      data: "25/10/2026",
-      status: "aprovado",
-      descricao: "Relógio encontrado próximo às mesas de estudo.",
-      imagem: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 7,
-      nome: "Óculos de sol",
-      categoria: "Outros",
-      local: "Cantina",
-      data: "29/10/2026",
-      status: "aprovado",
-      descricao: "Óculos escuros encontrados na cantina.",
-      imagem: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 8,
-      nome: "Headphone",
-      categoria: "Eletrônico",
-      local: "Laboratório 3",
-      data: "02/11/2026",
-      status: "aprovado",
-      descricao: "Fone de ouvido encontrado no laboratório.",
-      imagem: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 9,
-      nome: "Caderno",
-      categoria: "Material",
-      local: "Bloco C, Sala 202",
-      data: "05/11/2026",
-      status: "devolvido",
-      descricao: "Caderno devolvido ao estudante na CAE.",
-      imagem: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: 10,
-      nome: "Carteira",
-      categoria: "Documentos",
-      local: "Quadra Poliesportiva",
-      data: "08/11/2026",
-      status: "devolvido",
-      descricao: "Carteira entregue ao proprietário após conferência de documento.",
-      imagem: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1000&q=80"
-    }
-  ];
-
-  let itensSessao = [...ITENS_INICIAIS];
-  let proximoIdItem = ITENS_INICIAIS.length + 1;
+  let itensSessao = [];
+  let proximoIdItem = 1;
   let caeAutenticada = sessionStorage.getItem(CHAVE_SESSAO_CAE) === "true";
+
+  function persistirItens() {
+    salvarBancoJson({ itens: itensSessao });
+  }
 
   /* ========================================
      2. AUXILIARES DE FILTRAGEM DE STATUS
@@ -139,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
   }
 
-  let itensCarrossel = obterSlidesCarrossel();
+  let itensCarrossel = [];
 
   /* ========================================
      3. ELEMENTOS PRINCIPAIS
@@ -253,12 +159,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
- function definirVisibilidadeSenha(visivel) {
+  function definirVisibilidadeSenha(visivel) {
     CAMPO_SENHA_CAE.type = visivel ? "text" : "password";
     BOTAO_ALTERNAR_SENHA.setAttribute("aria-pressed", String(visivel));
     BOTAO_ALTERNAR_SENHA.setAttribute("aria-label", visivel ? "Ocultar senha" : "Mostrar senha");
     BOTAO_ALTERNAR_SENHA.setAttribute("title", visivel ? "Ocultar senha" : "Mostrar senha");
-    // Senha oculta -> mostra olho cortado; senha visível -> mostra olho aberto
     ICONE_OLHO_OCULTO.classList.toggle("icone-oculto", visivel);
     ICONE_OLHO_ABERTO.classList.toggle("icone-oculto", !visivel);
   }
@@ -389,14 +294,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-voltar]").forEach((botao) => {
     botao.addEventListener("click", voltarTela);
   });
-
-  const rotaInicial = window.location.hash.replace("#", "") || "inicio";
-  if (ROTAS_RESTRITAS.includes(rotaInicial) && !caeAutenticada) {
-    mostrarTela("inicio");
-    atualizarHash("inicio");
-  } else {
-    mostrarTela(ROTAS_VALIDAS.includes(rotaInicial) ? rotaInicial : "inicio");
-  }
 
   /* ========================================
      6. LOGIN E LOGOUT DA CAE
@@ -621,8 +518,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  renderizarItensPublicos(obterItensPublicos());
-
   /* ========================================
      9. PAINEL DA CAE (SOLICITAÇÕES E ACHADOS)
   ======================================== */
@@ -724,6 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
     itensSessao = itensSessao.map((item) =>
       item.id === itemId ? { ...item, status: "aprovado" } : item
     );
+    persistirItens();
     sincronizarTodasAsTelas();
   }
 
@@ -810,6 +706,7 @@ document.addEventListener("DOMContentLoaded", () => {
       item.id === id ? { ...item, nome, local, categoria, descricao } : item
     );
 
+    persistirItens();
     fecharModalGerenciarItem();
     sincronizarTodasAsTelas();
   });
@@ -817,6 +714,7 @@ document.addEventListener("DOMContentLoaded", () => {
   BOTAO_EXCLUIR_ITEM.addEventListener("click", () => {
     const id = Number(document.getElementById("editarItemId").value);
     itensSessao = itensSessao.filter((item) => item.id !== id);
+    persistirItens();
     fecharModalGerenciarItem();
     sincronizarTodasAsTelas();
   });
@@ -826,6 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
     itensSessao = itensSessao.map((item) =>
       item.id === id ? { ...item, status: "devolvido" } : item
     );
+    persistirItens();
     fecharModalGerenciarItem();
     sincronizarTodasAsTelas();
   });
@@ -1143,10 +1042,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  criarPontosCarrossel();
-  mostrarSlide(0);
-  iniciarCarrossel();
-
   /* ========================================
      15. PRÉ-VISUALIZAÇÃO DA FOTO
   ======================================== */
@@ -1221,10 +1116,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const imagemFallback =
+      itensSessao[0]?.imagem ||
+      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=80";
+
     const imagemItem =
       !FOTO_PREVIA.hidden && FOTO_PREVIA.src
         ? FOTO_PREVIA.src
-        : ITENS_INICIAIS[0].imagem;
+        : imagemFallback;
 
     const novoItem = {
       id: proximoIdItem++,
@@ -1238,6 +1137,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     itensSessao = [novoItem, ...itensSessao];
+    persistirItens();
     sincronizarTodasAsTelas();
   }
 
@@ -1288,8 +1188,40 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     17. FINALIZAÇÃO
+     17. INICIALIZAÇÃO ASSÍNCRONA COM JSON
   ======================================== */
 
-  fecharMenu();
+  async function inicializarAplicacao() {
+    fecharMenu();
+
+    try {
+      const banco = await carregarBancoJson();
+      itensSessao = [...banco.itens];
+    } catch (erro) {
+      console.error("Erro ao carregar banco JSON:", erro);
+      itensSessao = [];
+    }
+
+    const maiorId = itensSessao.reduce(
+      (max, item) => (item.id > max ? item.id : max),
+      0
+    );
+    proximoIdItem = maiorId + 1;
+
+    renderizarItensPublicos(obterItensPublicos());
+    itensCarrossel = obterSlidesCarrossel();
+    criarPontosCarrossel();
+    mostrarSlide(0);
+    iniciarCarrossel();
+
+    const rotaHash = window.location.hash.replace("#", "") || "inicio";
+    if (ROTAS_RESTRITAS.includes(rotaHash) && !caeAutenticada) {
+      mostrarTela("inicio");
+      atualizarHash("inicio");
+    } else {
+      mostrarTela(ROTAS_VALIDAS.includes(rotaHash) ? rotaHash : "inicio");
+    }
+  }
+
+  inicializarAplicacao();
 });
