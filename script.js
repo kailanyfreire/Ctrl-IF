@@ -21,13 +21,25 @@ document.addEventListener("DOMContentLoaded", () => {
   let proximoIdItem = 1;
   let caeAutenticada = sessionStorage.getItem(CHAVE_SESSAO_CAE) === "true";
 
+  // Estado dos filtros do mural público
+  let filtroCategoriaAtual = "todas";
+  let termoBuscaAtual = "";
+
   function persistirItens() {
     salvarBancoJson({ itens: itensSessao });
   }
 
   /* ========================================
-     2. AUXILIARES DE FILTRAGEM DE STATUS
+     2. AUXILIARES DE FILTRAGEM E NORMALIZAÇÃO
   ======================================== */
+
+  function normalizarTexto(texto) {
+    return String(texto || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("pt-BR")
+      .trim();
+  }
 
   function obterItensPublicos() {
     return itensSessao.filter((item) => item.status === "aprovado");
@@ -35,6 +47,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function obterItensPendentes() {
     return itensSessao.filter((item) => item.status === "pendente");
+  }
+
+  function obterItensFiltradosMural() {
+    const termoLimpo = normalizarTexto(termoBuscaAtual);
+
+    return obterItensPublicos().filter((item) => {
+      const bateCategoria =
+        filtroCategoriaAtual === "todas" || item.categoria === filtroCategoriaAtual;
+
+      if (!bateCategoria) {
+        return false;
+      }
+
+      if (!termoLimpo) {
+        return true;
+      }
+
+      const camposPesquisaveis = [
+        item.nome,
+        item.categoria,
+        item.local,
+        item.descricao
+      ]
+        .map(normalizarTexto)
+        .join(" ");
+
+      return camposPesquisaveis.includes(termoLimpo);
+    });
   }
 
   function obterSlidesCarrossel() {
@@ -76,6 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const GRADE_ITENS = document.getElementById("gradeItens");
   const CONTADOR_ITENS = document.getElementById("contadorItens");
   const BOTAO_LIMPAR_FILTRO = document.getElementById("botaoLimparFiltro");
+  const FILTRO_CATEGORIA_MURAL = document.getElementById("filtroCategoriaMural");
 
   const FORMULARIO_PUBLICACAO = document.getElementById("formularioPublicacao");
   const CAMPO_FOTO = document.getElementById("campoFoto");
@@ -213,6 +254,8 @@ document.addEventListener("DOMContentLoaded", () => {
       renderizarPainelCae();
     } else if (rota === "relatorio") {
       renderizarRelatorio();
+    } else if (rota === "recentes") {
+      renderizarItensPublicos();
     }
 
     atualizarNavegacaoAtiva(rota);
@@ -381,6 +424,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-rota]").forEach((link) => {
     link.addEventListener("click", (evento) => {
       evento.preventDefault();
+      if (link.dataset.rota === "recentes") {
+        limparFiltrosMural(false);
+      }
       navegar(link.dataset.rota);
     });
   });
@@ -499,16 +545,23 @@ document.addEventListener("DOMContentLoaded", () => {
     return cartao;
   }
 
-  function renderizarItensPublicos(listaItens) {
-    const itensPublicosTotais = obterItensPublicos();
+  function renderizarItensPublicos(listaItens = obterItensFiltradosMural()) {
+    const temFiltroAtivo =
+      Boolean(termoBuscaAtual.trim()) || filtroCategoriaAtual !== "todas";
+
     GRADE_ITENS.replaceChildren();
     CONTADOR_ITENS.textContent = `(${listaItens.length})`;
-    BOTAO_LIMPAR_FILTRO.hidden = listaItens.length === itensPublicosTotais.length;
+
+    if (BOTAO_LIMPAR_FILTRO) {
+      BOTAO_LIMPAR_FILTRO.hidden = !temFiltroAtivo;
+    }
 
     if (listaItens.length === 0) {
       const mensagem = document.createElement("p");
       mensagem.className = "empty-message";
-      mensagem.textContent = "Nenhum item encontrado. Tente buscar por outro nome ou local.";
+      mensagem.textContent = temFiltroAtivo
+        ? "Nenhum item encontrado para esse filtro. Tente outro termo, categoria ou limpe o filtro."
+        : "Nenhum item disponível no mural no momento.";
       GRADE_ITENS.appendChild(mensagem);
       return;
     }
@@ -656,7 +709,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function sincronizarTodasAsTelas() {
-    renderizarItensPublicos(obterItensPublicos());
+    renderizarItensPublicos();
     atualizarCarrosselComSessao();
     if (rotaAtual === "painel") {
       renderizarPainelCae();
@@ -857,46 +910,51 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ========================================
-     12. PESQUISA DE ITENS NO MURAL PÚBLICO
+     12. PESQUISA E FILTROS DO MURAL PÚBLICO
   ======================================== */
 
-  FORMULARIO_BUSCA.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-
-    const termoBusca = CAMPO_BUSCA.value.trim().toLocaleLowerCase("pt-BR");
-
-    if (!termoBusca) {
-      CAMPO_BUSCA.focus();
-      return;
-    }
-
-    const itensFiltrados = obterItensPublicos().filter((item) => {
-      const nome = item.nome.toLocaleLowerCase("pt-BR");
-      const categoria = item.categoria.toLocaleLowerCase("pt-BR");
-      const local = item.local.toLocaleLowerCase("pt-BR");
-
-      return (
-        nome.includes(termoBusca) ||
-        categoria.includes(termoBusca) ||
-        local.includes(termoBusca)
-      );
-    });
-
-    renderizarItensPublicos(itensFiltrados);
-    navegar("recentes");
-  });
-
-  BOTAO_LIMPAR_FILTRO.addEventListener("click", () => {
-    CAMPO_BUSCA.value = "";
-    renderizarItensPublicos(obterItensPublicos());
-  });
-
-  document.querySelectorAll('[data-rota="recentes"]').forEach((link) => {
-    link.addEventListener("click", () => {
+  function limparFiltrosMural(deveRenderizar = true) {
+    termoBuscaAtual = "";
+    filtroCategoriaAtual = "todas";
+    if (CAMPO_BUSCA) {
       CAMPO_BUSCA.value = "";
-      renderizarItensPublicos(obterItensPublicos());
+    }
+    if (FILTRO_CATEGORIA_MURAL) {
+      FILTRO_CATEGORIA_MURAL.value = "todas";
+    }
+    if (deveRenderizar) {
+      renderizarItensPublicos();
+    }
+  }
+
+  if (FILTRO_CATEGORIA_MURAL) {
+    FILTRO_CATEGORIA_MURAL.addEventListener("change", () => {
+      filtroCategoriaAtual = FILTRO_CATEGORIA_MURAL.value;
+      renderizarItensPublicos();
     });
-  });
+  }
+
+  if (FORMULARIO_BUSCA) {
+    FORMULARIO_BUSCA.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const termoDigitado = CAMPO_BUSCA.value.trim();
+      if (!termoDigitado) {
+        CAMPO_BUSCA.focus();
+        return;
+      }
+
+      termoBuscaAtual = termoDigitado;
+      renderizarItensPublicos();
+      navegar("recentes");
+    });
+  }
+
+  if (BOTAO_LIMPAR_FILTRO) {
+    BOTAO_LIMPAR_FILTRO.addEventListener("click", () => {
+      limparFiltrosMural(true);
+    });
+  }
 
   /* ========================================
      13. DETALHES DO ITEM
@@ -1208,7 +1266,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     proximoIdItem = maiorId + 1;
 
-    renderizarItensPublicos(obterItensPublicos());
+    renderizarItensPublicos();
     itensCarrossel = obterSlidesCarrossel();
     criarPontosCarrossel();
     mostrarSlide(0);
