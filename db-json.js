@@ -5,6 +5,14 @@
 const CHAVE_STORAGE_ITENS = "ctrl_if_banco_json_v1";
 const CAMINHO_JSON_INICIAL = "dados/itens.json";
 
+async function buscarJsonInicial() {
+  const resposta = await fetch(CAMINHO_JSON_INICIAL, { cache: "no-store" });
+  if (!resposta.ok) {
+    throw new Error(`Falha ao carregar ${CAMINHO_JSON_INICIAL}: ${resposta.status}`);
+  }
+  return resposta.json();
+}
+
 export async function carregarBancoJson() {
   const salvoNoNavegador = localStorage.getItem(CHAVE_STORAGE_ITENS);
 
@@ -19,12 +27,13 @@ export async function carregarBancoJson() {
     }
   }
 
-  const resposta = await fetch(CAMINHO_JSON_INICIAL);
-  if (!resposta.ok) {
-    throw new Error(`Falha ao carregar ${CAMINHO_JSON_INICIAL}: ${resposta.status}`);
-  }
+  const dadosIniciais = await buscarJsonInicial();
+  salvarBancoJson(dadosIniciais);
+  return dadosIniciais;
+}
 
-  const dadosIniciais = await resposta.json();
+export async function sincronizarComJsonInicial() {
+  const dadosIniciais = await buscarJsonInicial();
   salvarBancoJson(dadosIniciais);
   return dadosIniciais;
 }
